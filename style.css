@@ -182,6 +182,9 @@ table.art{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;l
 table.art th,table.art td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
 table.art thead th{background:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
 table.art tbody tr:nth-child(even){background:#f7fafc}
+article.read blockquote.q{margin:26px 0;padding:16px 22px;background:#f1f6fa;border-left:5px solid #13607C;border-radius:0 8px 8px 0}
+article.read blockquote.q p{margin:0 0 8px;font-size:16.5px;line-height:1.9;color:#2b3d4f}
+article.read blockquote.q p:last-child{margin-bottom:0}
 article.read figure.fig{margin:30px 0 34px}
 article.read figure.fig svg,article.read figure.fig img{display:block;width:100%;height:auto;border-radius:8px}
 article.read figure.chart svg{background:#fff;border:1px solid var(--line);padding:20px 22px}
