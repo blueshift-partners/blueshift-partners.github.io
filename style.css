@@ -197,6 +197,7 @@ border-radius:12px;overflow:hidden}
 .readlist .th{height:150px;overflow:hidden;line-height:0;background:#e8eef4}
 .readlist .th img,.readlist .th svg{width:100%;height:100%;object-fit:cover}
 .readlist .tx{padding:15px 18px 19px}
+.readlist .date{color:var(--muted);font-size:12.5px;margin-left:9px}
 .readlist .tag{display:inline-block;background:#eef4f8;color:var(--sea);font-size:12.5px;
 font-weight:700;padding:3px 9px;border-radius:3px}
 .readlist h3{margin:9px 0 6px;font-size:19px;color:var(--navy);line-height:1.5;border:0;padding:0}
