@@ -22,7 +22,7 @@ main h3{color:var(--navy);margin:30px 0 10px;font-size:24px;line-height:1.4}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
 .card h3{margin:4px 0 10px;font-size:21px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
-.grid3 .card{margin:0}
+.grid3 .card{margin:0;background:#eef6fb;border-color:#cfe2ef}
 .grid3 .card h3{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:.02em;margin:2px 0 12px;line-height:1.35}
 /* 公的な裏づけの帯（トップページ） */
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 6px}
