@@ -32,8 +32,11 @@ border-radius:10px;padding:14px 16px;display:block;text-decoration:none}
 .badges .b b{display:block;color:var(--navy);font-size:15.5px;line-height:1.5}
 .badges .b span{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.7}
 /* 「さかなの日」も他のバッジと同じ3分の1幅に収める（2026-12-17 代表指示）*/
-.badges .sakana{flex-direction:column;align-items:flex-start;gap:12px;margin:0;padding:14px 16px}
-.badges .sakana img{width:72px;height:72px}
+.badges .sakana{display:block;margin:0;padding:14px 16px}
+.badges .sakana>b{display:block;color:var(--navy);font-size:15.5px;line-height:1.5;white-space:nowrap}
+.badges .sakana .tx{display:flex;align-items:center;gap:12px;margin-top:8px}
+.badges .sakana img{width:60px;height:60px}
+.badges .sakana .tx span{margin-top:0}
 @media(max-width:820px){.badges{grid-template-columns:1fr;gap:10px}}
 /* 水産庁「さかなの日」賛同メンバー。ロゴはガイドラインに従い、色・形を変えず、
    影や枠を付けず、他の要素を重ねない（2026-11-03 掲載） */
