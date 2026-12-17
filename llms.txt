@@ -16,12 +16,14 @@
 - [浜に、にぎわいと稼ぐ力を！](https://blueshift-partners.com/): 海業（うみぎょう）の経営支援。中小企業診断士が、漁協・自治体・浜の事業者に伴走します。
 - [オフィス紹介](https://blueshift-partners.com/about.html): ブルーシフト・パートナーズと代表者のご紹介。
 - [サービス内容](https://blueshift-partners.com/services.html): 海業ポテンシャル診断、計画・申請の伴走支援、AI発信パック、補助金支援、講師派遣。
+- [海業の団体向けアプリ](https://blueshift-partners.com/app.html): 漁協・自治体・浜の事業者向けの無料ツール。第1弾は海業の補助金・公募カレンダー。
 - [活動実績](https://blueshift-partners.com/works.html): 保田漁協ばんや様のSNS運用支援、協議会へのインタビュー、水産事業者の経営支援など。
 - [note](https://blueshift-partners.com/note.html): noteでの発信（準備中）。
 - [お問い合わせ](https://blueshift-partners.com/contact.html): 海業のご相談、講演のご依頼はメールでお問い合わせください。
 - [HIRO経営コンサルティング](https://blueshift-partners.com/hiro.html): 海業以外の分野での経営支援。
 - [海業デイリー](https://blueshift-partners.com/daily.html): 海業・水産・漁村観光のニュースを毎朝まとめています（88本）
 - [読みもの](https://blueshift-partners.com/read/): 海業の制度と、浜の数字についての記事
+- [海業の補助金・公募カレンダー](https://blueshift-partners.com/app/hojokin.html): 漁協・自治体・浜の事業者が使える補助金と公募を、締切の近い順・地域別に一覧にしたもの
 
 ## 読みもの
 

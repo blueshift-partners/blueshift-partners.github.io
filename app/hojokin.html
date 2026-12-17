@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://blueshift-partners.com/app/hojokin.html">
+<link rel="manifest" href="hojokin.webmanifest">
+<link rel="icon" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<meta name="apple-mobile-web-app-title" content="補助金カレンダー">
+<meta name="theme-color" content="#102A43">
+<meta property="og:title" content="海業の補助金・公募カレンダー｜ブルーシフト・パートナーズ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blueshift-partners.com/app/hojokin.html">
+<meta property="og:image" content="https://blueshift-partners.com/img/logo.png">
+<title>海業の補助金・公募カレンダー｜ブルーシフト・パートナーズ</title>
+<meta name="description" content="漁協・自治体・海業推進協議会・浜の事業者向けに、海業に使える補助金と公募の締切を地域別に一覧にしました。毎朝の海業デイリーから自動で更新します。">
+<style>
+:root{--navy:#102A43;--sea:#0E7C86;--coral:#E8556D;--rose:#FFF1F3;--mint:#2BB4A0;--amber:#F4A259;--grape:#7C5CD6;--ink:#1d2733;--muted:#5b6b7b;--bg:#FBF8F5;--line:#E7DED7}
+*{box-sizing:border-box}body{margin:0;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--sea)}
+header{background:linear-gradient(120deg,var(--navy),var(--sea) 60%,var(--coral));color:#fff;padding:28px 20px 24px}
+header .in,main{max-width:1080px;margin:0 auto}
+header .brand{font-size:13px;letter-spacing:.08em;opacity:.9}header .brand a{color:#fff;text-decoration:none}
+header h1{margin:6px 0 6px;font-size:clamp(22px,4vw,32px)}
+header p{margin:0;font-size:14px;opacity:.95}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;font-size:13px}.stat b{font-size:22px;margin-right:4px}
+main{padding:18px 16px 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.bar select,.bar input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.bar input[type=search]{flex:1;min-width:160px}
+.tog{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tog button{font:inherit;font-size:14px;border:0;background:#fff;padding:8px 14px;cursor:pointer}
+.tog button.on{background:var(--navy);color:#fff}
+label.chk{font-size:14px;display:flex;gap:4px;align-items:center}
+.count{font-size:13px;color:var(--muted);margin:12px 2px}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--sea);border-radius:14px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:92px 1fr;gap:14px}
+.card.soon{border-left-color:var(--coral)}.card.closed{opacity:.55;border-left-color:#bbb}.card.open{border-left-color:var(--mint)}
+.dl{text-align:center;border-radius:12px;background:var(--rose);padding:8px 4px;align-self:start}
+.card.open .dl{background:#E8F6F5}.card.closed .dl{background:#f1f1f1}
+.dl .d{font-size:20px;font-weight:700;color:var(--navy);line-height:1.2}.dl .w{font-size:12px;color:var(--muted)}
+.dl .left{margin-top:4px;font-size:12px;font-weight:700;color:var(--coral)}
+.card.open .dl .left{color:var(--sea)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.tag{padding:1px 9px;border-radius:999px;background:#F6F0EA}.tag.r{background:#FFF6E9}.tag.k{background:#EEEAFB}
+h2{font-size:16.5px;margin:6px 0 4px;line-height:1.5}
+.upd{font-size:13.5px;font-weight:700;color:#B3241B;background:#FFF1F3;border-radius:8px;padding:6px 10px;margin:6px 0}.sum{font-size:14px;margin:4px 0}.why{font-size:13.5px;background:#E8F6F5;border-radius:10px;padding:8px 10px;margin:8px 0}
+.why b{color:var(--sea)}
+details summary{cursor:pointer;font-size:13px;color:var(--sea)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.acts button{font:inherit;font-size:13px;border:1px solid var(--sea);color:var(--sea);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.src{font-size:12px;color:var(--muted)}
+/* 月カレンダー */
+.cal{display:none}.cal.on{display:block}.list.off{display:none}
+.mhead{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.mhead h3{margin:0;font-size:18px}
+.mhead button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid .h{font-size:12px;text-align:center;color:var(--muted)}
+.day{min-height:92px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11.5px}
+.day.out{background:transparent;border-color:transparent}.day.today{outline:2px solid var(--coral)}
+.day .n{font-weight:700;color:var(--muted)}
+.ev{display:block;margin-top:3px;padding:2px 5px;border-radius:6px;background:var(--rose);color:var(--ink);text-decoration:none;line-height:1.35;cursor:pointer}
+.ev.past{background:#f1f1f1;color:#888}
+.note{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:20px}
+.cta{margin-top:18px;border-radius:16px;padding:20px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--sea) 52%,var(--coral))}
+.cta a{color:#fff;font-weight:700}
+@media(max-width:640px){.card{grid-template-columns:1fr}.dl{display:flex;gap:10px;align-items:baseline;justify-content:flex-start;padding:6px 10px}.dl .left{margin:0}
+ .day{min-height:58px;font-size:10px}.ev{font-size:0;height:8px;padding:0;background:var(--coral)}.ev.past{background:#ccc}}
+</style></head><body>
+<header><div class="in">
+<div class="brand"><a href="https://blueshift-partners.com/">ブルーシフト・パートナーズ</a>｜<a href="https://blueshift-partners.com/app.html">海業の団体向けアプリ</a></div>
+<h1>海業の補助金・公募カレンダー</h1>
+<p>漁協・自治体・海業推進協議会・浜の事業者が使える補助金と公募を、締切の近い順に並べました。毎朝の「海業デイリー」で取り上げたものから自動で更新します。</p>
+<div class="stats"><div class="stat"><b id="sOpen">0</b>件 締切前</div><div class="stat"><b id="sSoon">0</b>件 締切まで14日以内</div><div class="stat">更新 <span id="sUpd"></span></div></div>
+</div></header>
+<main>
+<div class="bar">
+ <select id="fRegion" aria-label="地域"><option value="">すべての地域</option></select>
+ <select id="fKind" aria-label="種類"><option value="">すべての種類</option><option>補助金・助成</option><option>公募・事業者募集</option><option>意見募集</option></select>
+ <input type="search" id="fQ" placeholder="ことばで探す（例：養殖、燃油、観光）" aria-label="ことばで探す">
+ <label class="chk"><input type="checkbox" id="fClosed">締切を過ぎたものも出す</label>
+ <div class="tog"><button id="vList" class="on">一覧</button><button id="vCal">月の暦</button></div>
+</div>
+<div class="count" id="count"></div>
+<div class="list" id="list"></div>
+<div class="cal" id="cal"><div class="mhead"><button id="mPrev">‹ 前の月</button><h3 id="mTitle"></h3><button id="mNext">次の月 ›</button></div><div class="grid" id="grid"></div></div>
+<div class="note">・締切や条件は、記事を書いた時点のものです。予算がなくなると早く締め切られることもあります。申請の前に、必ず出どころのページで最新の内容を確かめてください。<br>・「全国」は国や全国団体の制度、ほかは主に対象となる都道府県で分けています。<br>・「暦に入れる」を押すと、締切の日の予定ファイル（.ics）ができます。スマホやパソコンのカレンダーに取り込めます。</div>
+<div class="cta">どれが使えるか、申請までの段取りをどう組むか。<br>海業の経営支援を行う中小企業診断士が、同じ目線でご相談にのります。<br><a href="https://blueshift-partners.com/contact.html">ご相談はこちら →</a></div>
+</main>
+<script>
+const ITEMS=[{"title": "農林水産省「インバウンド拡大チーム」が支援先の自治体を募集中、第2期は10月30日締切", "short": "食で訪日客を呼ぶ自治体支援 10/30締切", "summary": "農林水産省は、食文化を軸にした地域づくりで訪日外国人の消費を伸ばすため「インバウンド拡大チーム」を結成し、支援する地方公共団体を募集しています。対象は、世界に向けて発信力を持つ食に特化した地域づくりを目指す地方公共団体です。第2期の募集期間は9月24日から10月30日までで、応募は募集要領と応募フォーマットに沿って、Eメールまたは郵送で外食・食文化課（SAVOR JAPAN担当）に提出します。書類審査とヒアリングで支援先が選ばれます。", "why": "漁港の朝どれの魚や浜の食文化は、訪日客を呼ぶ強い素材です。海業に取り組む市町村は、浜の食を核にした地域づくりの構想を固めて応募を検討する価値があります。", "source": "農林水産省「食文化の海外展開・インバウンド拡大に取り組む外食事業者及び地方公共団体を募集・支援します」", "url": "https://www.maff.go.jp/j/press/shokuhin/kikaku/260731.html", "region": "全国", "kind": "公募・事業者募集", "first": "2026-10-11", "issues": ["2026-10-11"], "deadline": "2026-10-30"}, {"title": "八戸市 なりわい再建被災資産復旧事業補助金（農林水産業・第3次） 11/30まで", "short": "八戸市 漁業の被災復旧 11/30締切", "summary": "青森県八戸市は、令和7年青森県東方沖地震、令和8年三陸沖地震、令和8年岩手県沖地震で被災した農林水産業の事業者を対象に、中小企業なりわい再建被災資産復旧事業補助金の第3次募集を行っています。対象は市内で被災した資産を復旧して事業を再開する中小企業者、漁業協同組合などで、建物を除く施設（構築物・附属設備）と設備（機械・器具・備品）の修繕や取り替えにかかる経費が対象です。補助率は3分の2以内、上限1,000万円・下限10万円（予算の範囲内で減額の可能性あり）で、募集期間は10月30日から11月30日までです。申請先は市農林水産部の担当課または水産事務所で、郵送やメールでの提出が案内されています。", "why": "被災した冷蔵設備や加工機械、漁具の保管設備などの復旧に充てられる制度です。八戸市内で被災した漁業者・漁協・水産関係の事業者は、締切まで1か月を切っているため早めの確認をおすすめします。", "source": "八戸市「中小企業なりわい再建被災資産復旧事業補助金（農林水産業）について」", "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/norinchikusanka/sangyo/26866.html", "region": "青森県", "kind": "補助金・助成", "first": "2026-11-01", "issues": ["2026-11-01", "2026-11-08", "2026-11-15"], "deadline": "2026-11-30"}, {"title": "鹿嶋市チャレンジショップ支援事業補助金（11月30日締切）", "short": "鹿嶋市 新規出店支援 11/30締切", "summary": "茨城県鹿嶋市は、市が定める対象区域内で観光客の集客が見込める営利目的の事業を新たに始める個人・法人を対象に、令和8年度チャレンジショップ支援事業補助金の申請を11月30日（月）まで受け付けています。店舗の改修費または建築費（内装・外装・給排水・サイン・電気・撤去工事など）は2分の1・上限300万円、事業計画づくりや資金調達、販路開拓などのコンサルタント委託料などの経営支援費は10分の10・上限200万円です。申請書類は鹿嶋市役所第2庁舎2階の商工観光課の窓口へ提出し、12月に書類審査、12月中旬に交付決定の予定です。申請件数や内容によっては満額で交付決定とならない場合があるとされています。", "why": "海に面した観光地で、地魚を出す食堂や海産物の店、体験の受付拠点を新たに開く計画があれば、改装費と開業準備の専門家費用の両方に使えます。対象区域は市の資料で確かめ、事前に商工観光課へ相談しておくと安心です。", "source": "鹿嶋市「令和8年度鹿嶋市チャレンジショップ支援事業補助金」", "url": "https://www.city.kashima.ibaraki.jp/soshiki/45/92627.html", "region": "茨城県", "kind": "補助金・助成", "first": "2026-11-08", "issues": ["2026-11-08", "2026-11-12", "2026-11-21"], "deadline": "2026-11-30"}, {"title": "東京都「中東情勢による原材料価格高騰に伴う経営基盤安定化緊急対策事業」第3回", "short": "東京都 原材料高騰対策 11/30締切", "summary": "東京都中小企業振興公社が、原材料費の縮減に役立つ設備やシステムの導入などを助成する事業の第3回の申請を受け付けています。対象は都内の中小企業等で、直近決算期の営業利益率が前期より下がっている、次期に下がる見込みである、または直近決算期に営業損失を計上している、のいずれかに当てはまる事業者です。助成率は対象経費の5分の4以内、上限は2,000万円です。受付は11月30日（月）16時までで、申請はJグランツによる電子申請（gBizIDプライムが必要）です。", "why": "都内の水産加工・鮮魚店・飲食店などが要件に当てはまれば、原材料のむだを減らす機械やシステムの導入、販路開拓の費用に充てられる可能性があります（漁協が対象になるかは募集要項で確認が必要です）。gBizIDプライムの取得には1〜3週間程度かかる場合があるため、未取得の場合は早めの手続きが必要です。", "source": "公益財団法人東京都中小企業振興公社「中東情勢による原材料価格高騰に伴う経営基盤安定化緊急対策事業」", "url": "https://www.tokyo-kosha.or.jp/support/josei/jigyo/chuto-kinkyu/index.html", "region": "東京都", "kind": "補助金・助成", "first": "2026-11-16", "issues": ["2026-11-16", "2026-11-23"], "deadline": "2026-11-30"}, {"title": "観光庁「第4回サステナブルな旅アワード」、応募は11月30日17時まで", "short": "サステナブルな旅アワード 11/30", "summary": "観光庁は、持続可能な観光につながる優良な旅行商品・取組を募り、国内外に発信する「第4回サステナブルな旅アワード」の応募を11月30日（月）17時まで受け付けています。応募できるのは旅行業者のほか、地方公共団体、観光振興団体、民間企業、NPO法人などで、旅行業者と連携して旅行商品を販売している取組に限られます。応募は所定の様式に記入し、公募要領に記載のフォームから事務局へ提出します。", "why": "漁業体験や漁村ツアーを旅行会社と組んで販売している浜の協議会・事業者にとって、取組を全国に知ってもらう機会になります。観光庁のページに載っているGSTC基準の資料が新しいものに差し替えられているため、確認してから準備してください。", "source": "観光庁「「第４回サステナブルな旅アワード」の公募を開始します」", "url": "https://www.mlit.go.jp/kankocho/kobo13_00011.html", "region": "全国", "kind": "公募・事業者募集", "first": "2026-11-18", "issues": ["2026-11-18"], "deadline": "2026-11-30"}, {"title": "千葉県 被災小規模事業者再建支援事業補助金 12/4締切（1回目）", "short": "千葉 豪雨被災の再建補助 12/4", "summary": "千葉県は、令和8年8月千葉豪雨（8月13〜14日）で被災した県内の小規模事業者を対象に、事業再建の費用を補助します。対象経費は施設修繕費・機械装置費・設備廃棄費で、補助率は2/3以内、上限100万円（下限10万円）です。受付は11月6日に始まり、1回目の締切は12月4日17時（2回目は令和9年1月中旬の予定）で、電子申請または郵送で申請します。罹災証明書などが必要で、申請には商工会・商工会議所の支援を受けることが条件です。", "why": "豪雨で冷蔵庫や調理設備、店舗が傷んだ浜の食堂・直売所・加工場などが、修繕や機械の入れ替えに使えます。被災日以降の経費が遡って対象になるため、すでに修繕を済ませた事業者も地元の商工会・商工会議所に相談してみてください。", "source": "千葉県 商工労働部経済政策課「千葉県被災小規模事業者再建支援事業補助金の申請受付開始について」", "url": "https://www.pref.chiba.lg.jp/keisei/press/2026/8gouuuketuke.html", "region": "千葉県", "kind": "補助金・助成", "first": "2026-10-31", "issues": ["2026-10-31", "2026-11-11", "2026-11-19", "2026-11-25"], "deadline": "2026-12-04", "note": "1回目の締切は12月4日でした。2回目の締切は令和9年1月中旬の予定と案内されています（2026年12月17日に公式ページで確認）"}, {"title": "千葉県が遊漁船業の処分基準の改正案について意見を募集しています（12/8必着）", "short": "千葉 遊漁船業 12/8まで", "summary": "千葉県は11月9日、「千葉県遊漁船業の適正化に関する法律の施行に係る不利益処分等基準取扱要領」の改正案を示し、意見の募集を始めました。知床沖の遊覧船事故などを受けて遊漁船業の適正化に関する法律が改正されたことに伴い、処分基準の新設などが必要になったためです。意見はちば電子申請サービス、郵送、ファックスのいずれかで、12月8日必着で県水産課漁業調整班へ提出します。", "why": "遊漁船は釣りや海の体験を通じて浜に人を呼ぶ大切な担い手です。遊漁船業者や漁協は、県の処分の基準がどう変わるのかを確かめ、必要があれば意見を伝える機会になります。", "source": "千葉県 水産課「千葉県遊漁船業の適正化に関する法律の施行に係る不利益処分等基準取扱要領の改正に関する意見募集について」", "url": "https://www.pref.chiba.lg.jp/suisan/iken/r8/yuugyosyobunkijun.html", "region": "千葉県", "kind": "意見募集", "first": "2026-11-10", "issues": ["2026-11-10"], "deadline": "2026-12-08"}, {"title": "東京都「AI等先端技術を活用した受入環境高度化支援事業」12/11必着", "short": "観光地のAI実装に上限4千万 12/11締切", "summary": "東京都産業労働局が、エリア単位で複数の事業者が連携し、AIなどの先端技術を実装して観光地の付加価値を高める取組への補助金を募集しています。対象は2者以上の都内事業者で構成するグループで、機械設備導入費（購入・リース等）、システム等導入経費、専門家指導費が対象、補助率は2分の1以内、上限は4,000万円です。募集期間は令和8年11月4日から12月11日（金）必着で、申請には個別説明会への参加が必須です（予約は11月27日（金）まで）。申請はLoGoフォームによる電子申請か簡易書留での郵送で、窓口は同局観光部受入環境課です。", "why": "漁港周辺の直売所・食堂・遊漁船・宿などがグループを組み、例えば多言語の案内や混雑・待ち時間の見える化、予約の一元化などにAIを入れる場合の資金源になります。単独では申請できないため、説明会の予約期限（11/27）までに組む相手を決めておくことが肝心です。", "source": "東京都産業労働局「AI等先端技術を活用した受入環境高度化支援事業」", "url": "https://www.sangyo-rodo.metro.tokyo.lg.jp/tourism/kakusyu/advanced-tech/", "region": "東京都", "kind": "補助金・助成", "first": "2026-11-06", "issues": ["2026-11-06", "2026-11-13", "2026-11-20"], "deadline": "2026-12-11"}, {"title": "神奈川県、新規漁業者の資格取得を補助　募集期間を12月21日まで延長", "short": "神奈川 漁業者の資格取得補助 12/21締切", "summary": "神奈川県は令和8年度の「漁業就業・定着化のための資格取得支援補助金」の申請を10月30日（金）必着で受け付けています。対象は県内で漁業に就いて3年以内の方で、小型船舶操縦士、中型自動車運転免許、フォークリフト、移動式クレーン、海上特殊無線技士、玉掛け、潜水士などの取得費用の3分の1以内（1件上限5万円）を補助します。申請は就業地の漁業協同組合を通じて行い、取得後は県内で3年以上漁業を続けることが条件です。予算に達した時点で受付を終了します。", "why": "若手の定着は浜の人材確保の土台です。漁協にとっては、新しく入った漁業者に締切前の申請を声かけできる、すぐ使える制度です。", "source": "神奈川県 環境農政局 水産課「漁業就業・定着化のための資格取得支援補助金」", "url": "https://www.pref.kanagawa.jp/docs/kb2/syugyou/r6shikakusyutoku.html", "region": "神奈川県", "kind": "補助金・助成", "first": "2026-10-25", "issues": ["2026-10-25", "2026-11-18", "2026-12-07"], "deadline": "2026-12-21", "note": "募集期間が12月21日（月）必着まで延長されました。予算がなくなり次第終了します（2026年12月17日に公式ページで確認）"}, {"title": "中小企業省力化投資補助金（一般型）第9回　12月24日17時まで　加工場や直売所の設備にも", "short": "省力化補助金 12/24締切", "summary": "人手不足を補う設備やシステムの導入を支える国の「中小企業省力化投資補助金（一般型）」は、第9回の応募申請を12月1日から受け付けており、公式サイトでは受付期間を12月24日（木）17時までと案内しています。対象は中小企業者、小規模企業者・小規模事業者、特定非営利活動法人などで、現場や事業内容に合わせた設備導入・システム構築が対象です。補助率は中小企業1/2（最低賃金引き上げ特例で2/3）、小規模企業者・小規模事業者と再生事業者は2/3で、上限は従業員5人以下で750万円から101人以上で8,000万円まで（大幅賃上げ特例で引き上げ）です。申請は申請マイページからで、GビズIDプライムの取得が必要です。", "why": "水産加工場の自動化機器、直売所や食堂の券売機・セルフレジ、冷凍・包装の工程の省人化など、人手が足りない浜の事業者が設備を入れる際に使える全国の制度です。GビズIDプライムの取得には時間がかかるため、今回に間に合わない場合も次回に向けて準備しておく価値があります。", "source": "中小企業省力化投資補助金 公式サイト「一般型」", "url": "https://shoryokuka.smrj.go.jp/ippan/", "region": "全国", "kind": "補助金・助成", "first": "2026-12-15", "issues": ["2026-12-15"], "deadline": "2026-12-24"}, {"title": "鴨川市、漁業者向けの燃油価格高騰支援金を12月25日まで受付", "short": "鴨川市 漁業の燃油支援金 12/25締切", "summary": "千葉県鴨川市は「鴨川市漁業用燃油価格高騰重点支援金」の申請を受け付けています。対象は市内に住所や事業所があり、漁協の正組合員として漁業を営む方で、令和7年分の確定申告で計上した燃料費が2万円以上であることなどが条件です。支給額は令和7年分の燃料費の5％（千円未満切り捨て）で、申請は1回限りです。締切は令和8年12月25日（金）で、市役所の農林水産課への持参または郵送（当日消印有効）で申請します。", "why": "燃料費は漁業経営の大きな負担です。漁協は、まだ申請していない組合員への声かけや書類準備の手伝いで、確実に受け取れるよう後押しできます。", "source": "鴨川市「鴨川市漁業用燃油価格高騰重点支援金」", "url": "https://www.city.kamogawa.lg.jp/soshiki/24/23427.html", "region": "千葉県", "kind": "補助金・助成", "first": "2026-10-26", "issues": ["2026-10-26"], "deadline": "2026-12-25"}, {"title": "東京都「誰もが楽しめる自然体験型観光推進事業補助金」12/25必着", "short": "自然体験の備品に4/5補助 12/25締切", "summary": "東京都産業労働局が、障害のある人なども東京の自然を楽しめる体験型観光を広げるため、都内の自然体験型観光提供事業者と、事業者に備品を無償で貸し出す都内の観光協会等を対象に補助金を募集しています。対象経費は障害者等向け備品の購入費、手持ちの備品を障害者等向けに改造する費用、施設整備費で、補助率は5分の4、上限は備品の購入・改造のみなら200万円、施設整備を伴う場合は500万円です。締切は令和8年12月25日（金）必着で、予算額に達した時点で受付を終了します。申請は簡易書留での郵送、jGrants、または持参で、窓口は同局観光部受入環境課です。", "why": "都のページでは、水陸両用車椅子、車椅子の方向けのスタンドアップパドルボードの改造、船舶に付ける車椅子の固定具や乗船用スロープが備品の例に挙がっています。都内でマリン体験や乗船体験を提供する事業者・観光協会が、受け入れの幅を広げる設備投資に充てられます。", "source": "東京都産業労働局「誰もが楽しめる自然体験型観光推進事業補助金」", "url": "https://www.sangyo-rodo.metro.tokyo.lg.jp/tourism/kakusyu/nature/", "region": "東京都", "kind": "補助金・助成", "first": "2026-11-06", "issues": ["2026-11-06", "2026-11-17", "2026-12-04"], "deadline": "2026-12-25", "note": "先着順のため、予算に達すると締切前に受付を終えることがあります"}, {"title": "宗像市「食のまち宗像推進補助金」、地元食材の特産品開発や食のイベントに上限20万円（12月25日まで）", "short": "宗像市 食の特産品・イベント補助 12/25", "summary": "福岡県宗像市は、市内の食材を活かした販路拡大や域内消費を促すため、特産品づくりや食のイベントの経費の一部を補助しています。対象は、市内で生産された原材料を加工した商品などの新規開発や改良、パッケージ変更と、飲食事業者を含む3者以上が連携して地元食材の料理を提供・販売するイベントやフェアです。補助率は対象経費の2分の1、上限は20万円で、市内に事業所か店舗があり市税等の滞納がないことなどが要件です。受付は12月25日までの先着順で、予算の上限に達した時点で終わります。交付決定の前に取り組んだ事業は対象外で、提出方法は募集要領で確認が必要です。", "why": "宗像市内の漁協や水産加工・飲食の事業者なら、地元の魚を使った加工品のパッケージ刷新や、飲食店と組んだ魚食フェアの費用に充てられます。補助額は小さいものの、市区町村がこうした小口の補助を設けている例として、ほかの浜でも自分の市町村に同じような制度がないか確かめてみる価値があります。", "source": "宗像市「食のまち宗像推進補助金」", "url": "https://www.city.munakata.lg.jp/kiji0034118/index.html", "region": "福岡県", "kind": "補助金・助成", "first": "2026-11-24", "issues": ["2026-11-24", "2026-11-30", "2026-12-08"], "deadline": "2026-12-25"}, {"title": "対馬市「販路開拓支援事業補助金」12月25日まで　展示会出展やネット販売に補助率1/2・上限20万円", "short": "対馬 販路開拓補助 12/25", "summary": "長崎県対馬市は、市内で特産品の生産・製造・加工を行う中小企業者等の販路拡大を支える補助金の申請を、令和8年12月25日（金）まで受け付けています（予算の範囲内で、受付状況により期間中に終わることがあります）。対象は、①展示会・商談会・物産展などへの出展（出展料、旅費、通訳・翻訳料、広告費など）と、②全国や海外に向けたECサイトの構築・改修、パンフレットやパッケージデザインの制作などです。補助率は2分の1以内、上限は1事業者20万円で、交付決定前の経費は対象外です。問い合わせ先は市の観光交流商工課で、補助金は事業完了・精算後に支払われます。", "why": "島の水産加工品を島外の商談会に出したり、通販サイトや商品パッケージを整えたりする費用の半分に充てられます。対馬市外の浜にとっても、小さな事業者が使える販路開拓の補助の設計例になります。", "source": "長崎県対馬市 観光交流商工課「令和8年度 対馬市販路開拓支援事業補助金」", "url": "https://www.city.tsushima.nagasaki.jp/gyousei/soshiki/kanko/kankoshokoka/saiyo/4636.html", "region": "長崎県", "kind": "補助金・助成", "first": "2026-12-13", "issues": ["2026-12-13", "2026-12-17"], "deadline": "2026-12-25"}, {"title": "男鹿市「漁業経営緊急設備導入支援事業」12月25日提出期限　省エネ・燃費向上の機器や施設整備に1/6、上限100万円", "short": "男鹿市 漁業設備 12/25", "summary": "秋田県男鹿市は、物価高騰で収益力が落ちた漁業者等に、省エネ・燃費向上につながる機器購入や施設整備の費用の一部を補助しています。対象は漁業者、漁業法人、漁業者団体等で、市税の滞納がないことなどが条件です。耐用年数内の単純な更新は対象外です。補助率は市が1/6（上限100万円）で、県の「秋田の漁業省エネ化支援事業」に上乗せする協調助成のため、先に県へ事業計画と補助金の申請を行ったうえで、県への申請書類の写しを添えて市の農林水産課に提出します。提出期限は令和8年12月25日です。", "why": "県と市の補助を重ねて使う形で、漁船の機器や施設の省エネ化を進めやすくなります。他の地域でも、県の補助に市町村が上乗せする制度がないかを確かめておくと、設備更新の負担を抑えられます。", "source": "秋田県男鹿市「漁業経営緊急設備導入支援事業のご案内」", "url": "https://www.city.oga.akita.jp/living_information/shigoto_sangyo/norinsuisan/7315.html", "region": "秋田県", "kind": "補助金・助成", "first": "2026-12-16", "issues": ["2026-12-16"], "deadline": "2026-12-25"}, {"title": "茨城県 水産加工業緊急支援事業　原材料高騰対策は第2次12/28、第3次1/29締切", "short": "茨城 水産加工の原材料高騰対策 12/28締切", "summary": "茨城県は、県内に水産加工場を持つ中小規模の水産加工業者を対象に、①代替魚種への転換や高付加価値商品の開発、②排水処理施設の整備・改修、③加工原材料の高騰分の経費を補助する3つの補助金を募集しています。受付は10月20日から11月30日17時まで（③は第2次・第3次の募集あり）で、いばらき電子申請・届出サービスまたは書面で申請します。補助率と上限額は県のページに記載がなく、公募要領で確認する必要があります。申請額が予算に達した時点で受付終了となります。", "why": "不漁や原材料高で原料を切り替えたい加工業者にとって、新商品の開発費や排水設備の更新に充てられる制度です。予算に達し次第締め切られるため、検討中の事業者は早めに公募要領を確かめることをおすすめします。", "source": "茨城県 農林水産部漁政課「水産加工業緊急支援事業」", "url": "https://www.pref.ibaraki.jp/nourinsuisan/gyosei/kikaku/kakousien.html", "region": "茨城県", "kind": "補助金・助成", "first": "2026-10-31", "issues": ["2026-10-31", "2026-11-09", "2026-11-16"], "deadline": "2026-12-28", "note": "3つの補助金のうち、原材料転換と排水処理は募集を終えました。原材料高騰対策は第2次が12月28日17時まで、第3次が1月4日〜1月29日17時です（2026年12月17日に公式ページで確認）"}, {"title": "デジタル化・AI導入補助金2026 通常枠、次の締切は1月7日（8次）", "short": "デジタル化・AI導入補助金 1/7締切", "summary": "中小企業・小規模事業者等が業務用ソフトウェアやクラウドサービスを導入する費用を補助する「デジタル化・AI導入補助金2026」の通常枠は、7次締切が12月1日（火）17時です。対象はソフトウェア購入費とクラウド利用料（最大2年分）を必須とし、導入設定や研修、保守サポートなども含められます。補助率は1/2以内（最低賃金に関する要件を満たす場合は2/3以内）で、補助額は業務プロセス1つ以上で5万円以上150万円未満、4つ以上で150万円以上450万円以下です。申請の手続きは公式サイトの手続きフローで確認してください。", "why": "直売所や食堂のPOSレジ・在庫管理、体験メニューの予約管理、会計ソフトなど、浜の事業者の事務を軽くする道具の導入に使えます。締切まで1か月を切っているので、検討中の事業者は早めの準備が必要です。", "source": "デジタル化・AI導入補助金2026 公式サイト（中小企業基盤整備機構・中小企業庁）「通常枠」", "url": "https://it-shien.smrj.go.jp/applicant/subsidy/normal/", "region": "全国", "kind": "補助金・助成", "first": "2026-11-05", "issues": ["2026-11-05", "2026-11-14", "2026-11-23"], "deadline": "2027-01-07", "note": "記事を書いた時点の締切は12月1日でした。いまは8次の締切が1月7日17時と案内されています（2026年12月17日に公式ページで確認）"}, {"title": "長崎県「水産業コスト縮減緊急対策事業費補助金」3次公募（後半）、1月22日まで　設備・機器導入に補助率1/2〜2/3以内", "short": "長崎 水産コスト縮減 1/22締切", "summary": "長崎県は、燃油や資材の高騰を受けて、コスト縮減のための施設整備や機器導入に取り組む水産関連の事業者を支援する補助金の3次公募を行っています。後半の受付は令和9年1月22日（金）までで、1次・2次で交付決定を受けた者と新規申請者が対象です（予算額の上限に達した場合は途中で終了）。対象は県内に主たる事務所または事業所を置く漁業者（正組合員）、海面養殖業者（正組合員）、陸上養殖業者（届出事業者）、水産加工業者、卸売業者、種苗生産業者、水産業協同組合、定置漁業を営む団体です。補助率と上限は、施設・設備整備が1/2以内で単独利用2,000万円・共同利用5,000万円、機器導入が1/2以内で500万円（コスト縮減モデルタイプは2/3以内で670万円）です。申請書は事業種目ごとの担当課あてに、電子メール・郵送・持参で出します。", "why": "スマート機器、餌の冷凍庫、加工場のフィレ機や自動袋詰機、魚市場のフィッシュポンプなど、8つのメニューから選べます。原則として2月末までに工事等を終え、県へ請求する必要があるため、検討するなら年内に見積もりを取るのが目安です。長崎県外の浜にとっても、物価高への対策をどう制度に組むかの参考になります。", "source": "長崎県 水産部 漁政課「【三次公募のお知らせ】水産業コスト縮減緊急対策事業費補助金」（3次公募チラシを含む）", "url": "https://www.pref.nagasaki.jp/doc/45130.html", "region": "長崎県", "kind": "補助金・助成", "first": "2026-12-12", "issues": ["2026-12-12"], "deadline": "2027-01-22"}, {"title": "神栖市 水産加工原材料調達対策支援金（2027年1月29日まで）", "short": "神栖市 原材料支援 1/29締切", "summary": "茨城県神栖市は、地元の水揚げが大きく減り原材料の仕入れ経費が上がった水産加工業者を支援する「水産加工原材料調達対策支援金」の案内を公表しました。対象は、市内に住所か事業所があり、2025年1月1日から続けて波崎水産加工業協同組合の組合員であるか水産製品製造業の営業許可を持つ事業者で、市税の滞納がないことが条件です。前年との平均仕入れ単価の差額に2026年の仕入れ数量を掛けた額（水産物のみ、消費税相当額などを除く）の2分の1、上限50万円を支援します。提出期限は2027年1月29日で、申請書と2025・2026年の仕入れ経費がわかる書類を神栖市水産・地域整備課（波崎総合支所）へ郵送か持参で出します。", "why": "水揚げ減による原料高は、加工品の値上げや生産縮小に直結します。神栖市の加工業者は仕入れ伝票の整理を早めに進め、対象になるかを市に確認しておくと安心です。", "source": "神栖市「水産加工原材料調達対策支援金」", "url": "https://www.city.kamisu.ibaraki.jp/business/fish/1014152.html", "region": "茨城県", "kind": "補助金・助成", "first": "2026-11-07", "issues": ["2026-11-07"], "deadline": "2027-01-29"}, {"title": "水産庁、令和8年度の「海業の推進に取り組む地区」を募集　2027年2月26日17時必着", "short": "海業の推進地区 2/26締切", "summary": "水産庁は12月9日、海業に取り組む地区の今年度の募集を始めました。応募できるのは、漁港管理者である地方公共団体、それ以外の地方公共団体、水産業協同組合、民間事業者（中間支援組織や任意団体を含む）で、複数の市町村・漁協などの連名でも応募できます。地元の漁業者・漁協・漁港管理者などの間で合意ができ、協力関係が築かれていること、おおむね2年以内に取組を始めることなどが条件です。海業取組計画書（様式1）と取組概要（様式2）を電子メールで提出し、期限は2027年2月26日17時（必着）です。地区数に上限はなく、応募のあったものから順に確認して通知されます。", "why": "選ばれた地区は水産庁から個別の助言や情報提供を受けられ、「海業推進全国サミット」にも参加できます。公募要領には、水産庁の海業振興支援事業を実施する場合、補助要件を満たせば優先的に採択するとも書かれています。体験・観光・渚泊、釣り・マリンレジャー、飲食・販売・加工のどれでも応募でき、すでに取り組んでいる地区の拡充も対象です。まず地元の関係者で計画を話し合い、合意をつくることから始めるのがよさそうです。", "source": "水産庁 報道発表「『海業の推進に取り組む地区』を募集します！」（公募要領を含む）", "url": "https://www.jfa.maff.go.jp/j/press/keikaku/261209.html", "region": "全国", "kind": "公募・事業者募集", "first": "2026-12-10", "issues": ["2026-12-10"], "deadline": "2027-02-26"}, {"title": "茨城県神栖市 地域特産品開発事業補助金（2027年3月17日まで）", "short": "神栖市 特産品PR補助 3/17まで", "summary": "茨城県神栖市は、市の地域特産品に認定された商品のPRを支援する補助金の申請を受け付けています。対象は市内に住所があり、市税の滞納がない個人・法人・団体で、パンフレットの作成・印刷費、イベントへの参加料、ホームページ作成費などが対象経費です。補助率は2分の1以内、上限は1事業者あたり10万円で、申請期限は2027年3月17日、申請先は市の企業港湾商工課です。事業を始める前に申請し、交付決定を受けてから着手する必要があります。", "why": "浜の水産加工品などが市の特産品に認定されていれば、そのPRに使えます。土産物のパンフレットづくりや物産イベントへの出店費用に充てられます。", "source": "神栖市「地域特産品開発事業補助金」", "url": "https://www.city.kamisu.ibaraki.jp/business/chusho/1002790/1002791.html", "region": "茨城県", "kind": "補助金・助成", "first": "2026-11-02", "issues": ["2026-11-02"], "deadline": "2027-03-17"}, {"title": "静岡県、漁協向け「海業スタートアップ事業費補助金」を案内", "short": "静岡県、海業補助金を案内", "summary": "静岡県は、県内の沿海漁業協同組合（支所単位での申請も可）を対象に、民間の知恵や技術を活用した海業の取組を支援する「海業スタートアップ事業費補助金」を用意しています。補助率は対象経費の3分の2以内で、下限100万円・上限500万円です。", "why": "対象は漁協に限られますが、事業内容によっては地元事業者との連携提案も考えられます。応募を検討する漁協は、早めに県への事前相談が近道です。", "source": "静岡県公式ホームページ", "url": "https://www.pref.shizuoka.jp/sangyoshigoto/suisan/suisangyo/1040454/1063511.html", "region": "静岡県", "kind": "補助金・助成", "first": "2026-09-23", "issues": ["2026-09-23"], "note": "県のページに募集期間の記載がありません。申請の前に、県の水産振興課へお問い合わせください（2026年12月17日に公式ページで確認）"}];
+const UPDATED="2026-12-17";
+const $=id=>document.getElementById(id);
+const today=new Date();today.setHours(0,0,0,0);
+const WD="日月火水木金土";
+function dd(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function left(it){return it.deadline?Math.round((dd(it.deadline)-today)/864e5):null}
+function state(it){const l=left(it);if(l===null)return "open";if(l<0)return "closed";return l<=14?"soon":"due"}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const regions=[...new Set(ITEMS.map(i=>i.region))].sort((a,b)=>a==="全国"?-1:b==="全国"?1:a.localeCompare(b,"ja"));
+regions.forEach(r=>{const o=document.createElement("option");o.textContent=r;$("fRegion").appendChild(o)});
+$("sUpd").textContent=UPDATED.replace(/-/g,"/");
+$("sOpen").textContent=ITEMS.filter(i=>state(i)!=="closed").length;
+$("sSoon").textContent=ITEMS.filter(i=>state(i)==="soon").length;
+function filtered(forCal){
+ const r=$("fRegion").value,k=$("fKind").value,q=$("fQ").value.trim(),c=$("fClosed").checked||forCal;
+ return ITEMS.filter(i=>(!r||i.region===r||(r!=="全国"&&i.region==="全国"&&false))&&(!k||i.kind===k)&&(c||state(i)!=="closed")&&(!q||(i.title+i.summary+i.why+i.region).includes(q)));
+}
+function card(i){
+ const st=state(i),l=left(i);let dl;
+ if(i.deadline){const d=dd(i.deadline);dl=`<div class="d">${d.getMonth()+1}/${d.getDate()}</div><div class="w">${d.getFullYear()}年（${WD[d.getDay()]}）</div><div class="left">${l<0?"締切済み":l===0?"今日まで":"あと"+l+"日"}</div>`}
+ else dl=`<div class="d" style="font-size:14px">締切の記載なし</div><div class="w">問い合わせを</div>`;
+ return `<article class="card ${st}" id="i${ITEMS.indexOf(i)}"><div class="dl">${dl}</div><div>
+ <div class="tags"><span class="tag r">${esc(i.region)}</span><span class="tag k">${esc(i.kind)}</span></div>
+ <h2>${esc(i.title)}</h2>${i.note?`<p class="upd">${esc(i.note)}</p>`:""}<p class="sum">${i.note?`<span class="src">（${i.first.slice(5).replace("-","/")}の記事を書いた時点の内容）</span>`:""}${esc(i.summary)}</p>
+ ${i.why?`<details><summary>浜でどう使えるか</summary><div class="why"><b>使いどころ：</b>${esc(i.why)}</div></details>`:""}
+ <div class="acts"><a href="${esc(i.url)}" target="_blank" rel="noopener">出どころのページ</a><a href="https://blueshift-partners.com/reports/${i.first}.html">海業デイリー ${i.first.slice(5).replace("-","/")}号</a>${i.deadline&&st!=="closed"?`<button data-ics="${ITEMS.indexOf(i)}">暦に入れる</button>`:""}</div>
+ <div class="src">出どころ：${esc(i.source)}</div></div></article>`;
+}
+function renderList(){const xs=filtered(false);$("count").textContent=xs.length+"件";$("list").innerHTML=xs.map(card).join("")||'<p>条件に合うものはありません。</p>'}
+let cm=new Date(today.getFullYear(),today.getMonth(),1);
+function renderCal(){
+ const xs=filtered(true);$("mTitle").textContent=`${cm.getFullYear()}年${cm.getMonth()+1}月`;
+ const first=cm.getDay(),days=new Date(cm.getFullYear(),cm.getMonth()+1,0).getDate();
+ let h=[...WD].map(w=>`<div class="h">${w}</div>`).join("");
+ for(let i=0;i<first;i++)h+='<div class="day out"></div>';
+ for(let d=1;d<=days;d++){const ds=`${cm.getFullYear()}-${String(cm.getMonth()+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const ev=xs.filter(i=>i.deadline===ds);const isT=dd(ds).getTime()===today.getTime();
+  h+=`<div class="day${isT?" today":""}"><span class="n">${d}</span>${ev.map(i=>`<a class="ev${state(i)==="closed"?" past":""}" data-go="${ITEMS.indexOf(i)}" title="${esc(i.title)}">${esc(i.short.replace(/\s*\d{1,2}\/\d{1,2}.*$/,""))}</a>`).join("")}</div>`}
+ $("grid").innerHTML=h;$("count").textContent=xs.filter(i=>i.deadline&&i.deadline.startsWith(ds0())).length+"件（この月に締切）";
+}
+function ds0(){return `${cm.getFullYear()}-${String(cm.getMonth()+1).padStart(2,"0")}`}
+let view="list";
+function render(){view==="list"?renderList():renderCal()}
+["fRegion","fKind","fQ","fClosed"].forEach(id=>$(id).addEventListener("input",render));
+$("vList").onclick=()=>{view="list";$("vList").classList.add("on");$("vCal").classList.remove("on");$("list").classList.remove("off");$("cal").classList.remove("on");render()};
+$("vCal").onclick=()=>{view="cal";$("vCal").classList.add("on");$("vList").classList.remove("on");$("list").classList.add("off");$("cal").classList.add("on");render()};
+$("mPrev").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);renderCal()};
+$("mNext").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);renderCal()};
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){$("fClosed").checked=true;$("vList").click();const el=$("i"+g.dataset.go);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.animate([{background:"#FFF1F3"},{background:"#fff"}],1600)}}
+ const b=e.target.closest("[data-ics]");if(b){const i=ITEMS[b.dataset.ics];const d=i.deadline.replace(/-/g,"");
+  const nx=new Date(dd(i.deadline).getTime()+864e5);const d2=`${nx.getFullYear()}${String(nx.getMonth()+1).padStart(2,"0")}${String(nx.getDate()).padStart(2,"0")}`;
+  const t=s=>s.replace(/[,;\\]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//blueshift-partners//hojokin//JA","BEGIN:VEVENT",`UID:${d}-${b.dataset.ics}@blueshift-partners.com`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,`SUMMARY:${t("【締切】"+i.title)}`,`DESCRIPTION:${t(i.url+"\n申請前に出どころのページで最新の条件を確かめてください。")}`,`URL:${i.url}`,"BEGIN:VALARM","TRIGGER:-P7D","ACTION:DISPLAY","DESCRIPTION:締切まで1週間","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=`締切_${i.deadline}.ics`;a.click()}
+});
+render();
+</script></body></html>
