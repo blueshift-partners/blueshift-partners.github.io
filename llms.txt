@@ -24,6 +24,8 @@
 - [海業デイリー](https://blueshift-partners.com/daily.html): 海業・水産・漁村観光のニュースを毎朝まとめています（88本）
 - [読みもの](https://blueshift-partners.com/read/): 海業の制度と、浜の数字についての記事
 - [海業の補助金・公募カレンダー](https://blueshift-partners.com/app/hojokin.html): 漁協・自治体・浜の事業者が使える補助金と公募を、締切の近い順・地域別に一覧にしたもの
+- [今日の魚 発信](https://blueshift-partners.com/app/sakana.html): 直売所・漁協食堂向け。写真と魚の名前から、SNS・LINE・店頭POPの文章を作るアプリ
+- [直売所・食堂の売上日報](https://blueshift-partners.com/app/nippo.html): 売上と客数を記録し、曜日・天気別の売れ方と月の見込みをまとめるアプリ
 
 ## 読みもの
 

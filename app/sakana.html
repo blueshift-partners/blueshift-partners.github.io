@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の魚 発信｜ブルーシフト・パートナーズ</title>
+<meta name="description" content="直売所・漁協食堂・鮮魚店のための、今日の魚の投稿文づくりアプリ。写真と魚の名前を入れるだけで、Instagram・LINE・Facebook・店頭POPの文章ができます。無料・登録なし。">
+<link rel="canonical" href="https://blueshift-partners.com/app/sakana.html">
+<link rel="manifest" href="sakana.webmanifest">
+<link rel="icon" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/favicon-180.png">
+<meta name="apple-mobile-web-app-title" content="今日の魚"><meta name="theme-color" content="#102A43">
+<meta property="og:title" content="今日の魚 発信｜ブルーシフト・パートナーズ"><meta property="og:type" content="website">
+<meta property="og:url" content="https://blueshift-partners.com/app/sakana.html"><meta property="og:image" content="https://blueshift-partners.com/img/logo.png">
+<style>:root{--navy:#102A43;--sea:#0E7C86;--coral:#E8556D;--rose:#FFF1F3;--mint:#2BB4A0;--mintbg:#E8F6F5;--amber:#F4A259;--cream:#FFF6E9;--grape:#7C5CD6;--ink:#1d2733;--muted:#5b6b7b;--bg:#FBF8F5;--line:#E7DED7;--sand:#F6F0EA}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+a{color:var(--sea)}
+header{background:linear-gradient(120deg,var(--navy),var(--sea) 60%,var(--coral));color:#fff;padding:20px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header .brand{font-size:12.5px;opacity:.92}header .brand a{color:#fff}
+header h1{margin:4px 0 4px;font-size:clamp(22px,5vw,30px)}header p{margin:0;font-size:14px;opacity:.95}
+main{padding:14px 14px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.panel h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.panel h3{margin:14px 0 6px;font-size:15px;color:var(--navy)}
+label.f{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--coral);color:#fff}
+.btn.sub{background:#fff;color:var(--sea);border:1.5px solid var(--sea)}.btn.navy{background:var(--navy)}
+.btn.sm{font-size:13.5px;padding:7px 12px;border-radius:9px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:10px}
+.tabs button{font:inherit;font-size:14.5px;border:0;background:transparent;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted)}
+.tabs button.on{color:var(--navy);font-weight:700;border-bottom-color:var(--coral)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.cta{margin-top:16px;border-radius:16px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--sea) 52%,var(--coral))}
+.cta b{font-size:17px}.cta a{color:#fff;font-weight:700}
+.x{font:inherit;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr 1fr}}
+@media print{header,.noprint,.cta,.note{display:none!important}body{background:#fff}.panel{border:0}}
+
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.photos .ph{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;background:var(--sand)}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .ph button{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.addph{width:96px;height:96px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12.5px;color:var(--muted);cursor:pointer;background:#fff}
+.addph b{font-size:26px;color:var(--sea);line-height:1}
+.fish{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.fish .top{display:grid;grid-template-columns:1fr 130px 28px;gap:8px;align-items:center}
+.fish .chips{margin-top:8px}.fish .chips .chip{font-size:13px;padding:4px 10px}
+.fish .lbl{font-size:12px;color:var(--muted);margin-top:6px}
+.out{white-space:pre-wrap;background:var(--sand);border-radius:12px;padding:14px;font-size:15px;min-height:160px;line-height:1.8}
+.pop{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:18px;text-align:center}
+.pop .t{font-size:15px;color:var(--coral);font-weight:700;letter-spacing:.1em}
+.pop .n{font-size:30px;font-weight:700;color:var(--navy);line-height:1.4;margin:6px 0}
+.pop .p{font-size:22px;font-weight:700;color:var(--coral)}.pop .m{font-size:16px;margin-top:6px}
+.hist{font-size:14px}.hist div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:6px 0}
+.hist button{flex:none}
+</style></head><body>
+<header><div class="in">
+<div class="brand"><a href="https://blueshift-partners.com/">ブルーシフト・パートナーズ</a>｜<a href="https://blueshift-partners.com/app.html">海業の団体向けアプリ</a></div>
+<h1>今日の魚 発信</h1>
+<p>写真を撮って、魚の名前を選ぶだけ。Instagram・LINE・Facebook・店頭POPの文章を一度に作ります。</p>
+</div></header>
+<main>
+
+<section class="panel">
+<h2>① お店のこと（最初の1回だけ）</h2>
+<div class="row">
+ <div><label class="f" for="shop">お店・施設の名前</label><input type="text" id="shop" placeholder="例：〇〇漁協 直売所"></div>
+ <div><label class="f" for="hours">営業時間</label><input type="text" id="hours" placeholder="例：9時〜15時（水曜定休）"></div>
+</div>
+<label class="f" for="tags">いつも付けるハッシュタグ</label>
+<input type="text" id="tags" placeholder="例：#〇〇漁港 #朝どれ #地魚">
+<p class="hint">ここは、このスマホに覚えておきます。次からは入れなくてかまいません。</p>
+</section>
+
+<section class="panel">
+<h2>② 今日の魚</h2>
+<label class="f">写真（4枚まで）</label>
+<div class="photos" id="photos"><label class="addph" for="file"><b>＋</b>写真を撮る<br>・選ぶ</label></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div id="fishes"></div>
+<button class="btn sub sm" id="addFish">＋ 魚を足す</button>
+<h3>今日のひとこと（なくてもよい）</h3>
+<textarea id="memo" placeholder="例：今朝は南の風で波が落ち着き、久しぶりに定置網に大きなブリが入りました。"></textarea>
+<h3>添えること</h3>
+<div class="chips" id="extras"></div>
+<h3>書きぶり</h3>
+<div class="chips" id="tone"></div>
+</section>
+
+<section class="panel">
+<h2>③ できた文章</h2>
+<div class="tabs" id="otabs"></div>
+<div id="outWrap"></div>
+<div class="btns noprint">
+ <button class="btn" id="share">写真と一緒に送る・投稿する</button>
+ <button class="btn sub" id="copy">文章をコピー</button>
+ <button class="btn sub" id="ai">AIに整えてもらう</button>
+ <button class="btn sub" id="print" style="display:none">POPを印刷</button>
+</div>
+<p class="hint" id="shareHint">「写真と一緒に送る」を押すと、スマホの共有画面が開きます。Instagram・LINE・Facebookを選んでください。Instagramでは文章が自動で入らないことがあるため、先に文章をコピーしておき、貼り付けてください。</p>
+<p class="hint">「AIに整えてもらう」を押すと、頼み方の文章がコピーされます。ChatGPT・Claude・Geminiなどに貼り付けてください。</p>
+</section>
+
+<section class="panel noprint">
+<h2>これまでの投稿（このスマホに30件まで）</h2>
+<div class="hist" id="hist"></div>
+</section>
+
+<div class="note">・入れた文章やお店の情報は、このスマホ（パソコン）の中にだけ保存します。ブルーシフト・パートナーズには送られません。写真は保存しません。<br>
+・値段や産地は、その日の実際の内容に合わせて、投稿の前に必ずご確認ください。</div>
+<div class="cta"><b>発信を、売上につなげたいときは</b><br>投稿の続け方、写真の撮り方、予約や直売所の売上との結びつけ方まで。中小企業診断士が同じ目線でお手伝いします（浜のAI発信パック）。<br><a href="https://blueshift-partners.com/contact.html">ご相談はこちら →</a></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const LS="bsp_sakana_v1";
+const store=JSON.parse(localStorage.getItem(LS)||"{}");
+function save(){localStorage.setItem(LS,JSON.stringify(store))}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+const FISH=["アジ","サバ","イワシ","カツオ","ブリ","ワラサ","イナダ","ヒラメ","カレイ","マダイ","クロダイ","イサキ","タチウオ","スズキ","カマス","サワラ","キンメダイ","メバル","カサゴ","ホウボウ","アナゴ","タコ","イカ","ヤリイカ","スルメイカ","サザエ","アワビ","ハマグリ","カキ","エビ","カニ","伊勢エビ","シラス","ワカメ","ヒジキ"];
+const STATE=["朝どれ","活〆","地魚","天然","一本釣り","定置網","刺身用","数量限定"];
+const EAT=["刺身","塩焼き","煮付け","フライ","唐揚げ","なめろう","干物","海鮮丼","しゃぶしゃぶ","汁物"];
+const EXTRAS=["営業時間を入れる","売り切れ次第終了","食堂でも食べられます","予約・取り置きできます"];
+const TONES=["元気に","ていねいに","短く"];
+store.shop=store.shop||"";store.hours=store.hours||"";store.tags=store.tags||"";store.hist=store.hist||[];
+["shop","hours","tags"].forEach(k=>{$(k).value=store[k];$(k).addEventListener("input",()=>{store[k]=$(k).value;save();render()})});
+let fishes=[{name:"",price:"",state:[],eat:[]}],extras=new Set(["営業時間を入れる"]),tone="元気に",tab="Instagram",photos=[];
+function chipRow(list,sel,onTog,single){return list.map(x=>`<button class="chip${(single?sel===x:sel.has?sel.has(x):sel.includes(x))?" on":""}" data-v="${x}">${x}</button>`).join("")}
+function renderFish(){
+ $("fishes").innerHTML=fishes.map((f,i)=>`<div class="fish" data-i="${i}">
+  <div class="top"><input type="text" list="fishlist" class="fn" placeholder="魚の名前（例：アジ）" value="${esc(f.name)}">
+  <input type="text" class="fp" placeholder="値段（任意）" value="${esc(f.price)}"><button class="x" title="消す">×</button></div>
+  <div class="lbl">ようす</div><div class="chips st">${chipRow(STATE,f.state)}</div>
+  <div class="lbl">おすすめの食べ方</div><div class="chips et">${chipRow(EAT,f.eat)}</div></div>`).join("")+
+  `<datalist id="fishlist">${FISH.map(x=>`<option value="${x}">`).join("")}</datalist>`;
+}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+$("fishes").addEventListener("input",e=>{const b=e.target.closest(".fish");if(!b)return;const f=fishes[b.dataset.i];
+ if(e.target.classList.contains("fn"))f.name=e.target.value;if(e.target.classList.contains("fp"))f.price=e.target.value;render()});
+$("fishes").addEventListener("click",e=>{const b=e.target.closest(".fish");if(!b)return;const f=fishes[b.dataset.i];
+ if(e.target.classList.contains("x")){fishes.splice(b.dataset.i,1);if(!fishes.length)fishes.push({name:"",price:"",state:[],eat:[]});renderFish();render();return}
+ const c=e.target.closest(".chip");if(!c)return;const arr=c.parentElement.classList.contains("st")?f.state:f.eat;
+ const k=arr.indexOf(c.dataset.v);k<0?arr.push(c.dataset.v):arr.splice(k,1);c.classList.toggle("on");render()});
+$("addFish").onclick=()=>{if(fishes.length>=6)return toast("6種類までです");fishes.push({name:"",price:"",state:[],eat:[]});renderFish()};
+$("extras").innerHTML=chipRow(EXTRAS,extras);
+$("extras").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;extras.has(c.dataset.v)?extras.delete(c.dataset.v):extras.add(c.dataset.v);c.classList.toggle("on");render()};
+$("tone").innerHTML=chipRow(TONES,tone,null,true);
+$("tone").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;tone=c.dataset.v;$("tone").innerHTML=chipRow(TONES,tone,null,true);render()};
+$("memo").addEventListener("input",render);
+// 写真
+$("file").onchange=e=>{for(const f of e.target.files){if(photos.length>=4)break;photos.push(f)}e.target.value="";renderPhotos()};
+function renderPhotos(){
+ $("photos").innerHTML=photos.map((f,i)=>`<div class="ph"><img src="${URL.createObjectURL(f)}" alt=""><button data-i="${i}" aria-label="消す">×</button></div>`).join("")+(photos.length<4?'<label class="addph" for="file"><b>＋</b>写真を撮る<br>・選ぶ</label>':"");
+}
+$("photos").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){photos.splice(b.dataset.i,1);renderPhotos()}};
+// 文章をつくる
+const D=()=>{const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`};
+function line(f,mode){
+ let s=f.name;const st=f.state.filter(x=>x!=="数量限定");
+ if(st.length)s=(mode==="pop"?"":st.join("・")+"の")+s;
+ if(f.price)s+=mode==="line"?`（${f.price}）`:`　${f.price}`;
+ return s;
+}
+function build(kind){
+ const fs=fishes.filter(f=>f.name.trim());const names=fs.map(f=>f.name);
+ const shop=store.shop||"当店";const memo=$("memo").value.trim();
+ const eats=[...new Set(fs.flatMap(f=>f.eat))];const limited=fs.some(f=>f.state.includes("数量限定"));
+ const E=extras;const short=tone==="短く",polite=tone==="ていねいに";
+ if(!fs.length)return "（②に魚の名前を入れると、ここに文章ができます）";
+ const head=names.length>1?`${names.slice(0,-1).join("、")}と${names.at(-1)}`:names[0];
+ let L=[];
+ if(kind==="Instagram"){
+  L.push(polite?`【${D()} 本日の入荷】`:`🐟 ${D()} 今日の魚 🐟`);
+  L.push("");
+  if(!short)L.push(polite?`本日は${head}が入荷しました。`:`今日は${head}が入りました！`);
+  if(memo&&!short)L.push(memo);
+  L.push("");fs.forEach(f=>L.push((polite?"・":"🔹")+line(f)));
+  if(eats.length&&!short){L.push("");L.push(polite?`おすすめの召し上がり方：${eats.join("、")}`:`おすすめは ${eats.join("・")} 😋`)}
+  if(limited||E.has("売り切れ次第終了")){L.push("");L.push(polite?"数に限りがございます。売り切れの際はご容赦ください。":"数に限りあり、売り切れ次第終了です！")}
+  if(E.has("食堂でも食べられます"))L.push(polite?"併設の食堂でもお召し上がりいただけます。":"食堂でも食べられます🍚");
+  if(E.has("予約・取り置きできます"))L.push(polite?"ご予約・お取り置きも承ります。":"予約・取り置きもOKです📞");
+  L.push("");L.push(`📍${shop}`);if(E.has("営業時間を入れる")&&store.hours)L.push(`🕘${store.hours}`);
+  const tags=[...new Set([...names.map(n=>"#"+n),...(store.tags.match(/#[^\s#]+/g)||[]),"#今日の魚","#地魚","#直売所"])];
+  L.push("");L.push(tags.join(" "));
+ }else if(kind==="LINE"){
+  L.push(`${D()}の入荷のお知らせです。`);
+  L.push(fs.map(f=>line(f,"line")).join("、")+(names.length>1?"が入りました。":"が入りました。"));
+  if(memo&&!short)L.push(memo);
+  if(eats.length&&!short)L.push(`おすすめは${eats.join("、")}です。`);
+  if(limited||E.has("売り切れ次第終了"))L.push("数に限りがあります。売り切れ次第終了です。");
+  if(E.has("予約・取り置きできます"))L.push("お取り置きはこのLINEに返信ください。");
+  if(E.has("食堂でも食べられます"))L.push("食堂でも召し上がれます。");
+  L.push(`${shop}${E.has("営業時間を入れる")&&store.hours?"（"+store.hours+"）":""}でお待ちしています。`);
+ }else if(kind==="Facebook"){
+  L.push(`【${D()}　本日の入荷】`);L.push("");
+  L.push(`いつもご利用いただき、ありがとうございます。${shop}です。`);
+  L.push(`本日は${head}が入荷しました。`);if(memo)L.push(memo);
+  L.push("");fs.forEach(f=>L.push("・"+line(f)));
+  if(eats.length)L.push("",`おすすめの召し上がり方：${eats.join("、")}`);
+  if(limited||E.has("売り切れ次第終了"))L.push("","数に限りがございます。売り切れの際はご容赦ください。");
+  if(E.has("食堂でも食べられます"))L.push("併設の食堂でもお召し上がりいただけます。");
+  if(E.has("予約・取り置きできます"))L.push("ご予約・お取り置きも承ります。");
+  if(E.has("営業時間を入れる")&&store.hours)L.push("",`営業時間：${store.hours}`);
+  L.push("皆さまのご来店をお待ちしております。");
+ }
+ return L.join("\n");
+}
+function popHtml(){
+ const fs=fishes.filter(f=>f.name.trim());if(!fs.length)return '<div class="out">（②に魚の名前を入れると、ここにPOPができます）</div>';
+ return fs.map(f=>`<div class="pop" style="margin-bottom:10px"><div class="t">${esc(f.state.join("・")||"本日入荷")}</div><div class="n">${esc(f.name)}</div>${f.price?`<div class="p">${esc(f.price)}</div>`:""}${f.eat.length?`<div class="m">おすすめ：${esc(f.eat.join("・"))}</div>`:""}</div>`).join("");
+}
+const TABS=["Instagram","LINE","Facebook","店頭POP"];
+function render(){
+ $("otabs").innerHTML=TABS.map(t=>`<button class="${t===tab?"on":""}" data-t="${t}">${t}</button>`).join("");
+ $("outWrap").innerHTML=tab==="店頭POP"?popHtml():`<div class="out" id="out">${esc(build(tab))}</div>`;
+ $("print").style.display=tab==="店頭POP"?"":"none";$("copy").style.display=$("share").style.display=$("ai").style.display=tab==="店頭POP"?"none":"";
+ $("shareHint").style.display=tab==="店頭POP"?"none":"";
+}
+$("otabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;render()}};
+function remember(){const t=build(tab);if(!fishes.some(f=>f.name.trim()))return;
+ store.hist.unshift({d:new Date().toISOString().slice(0,16).replace("T"," "),k:tab,t});store.hist=store.hist.slice(0,30);save();renderHist()}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}}
+$("copy").onclick=async()=>{if(await copyText(build(tab))){toast("コピーしました");remember()}};
+$("share").onclick=async()=>{const text=build(tab);await copyText(text);
+ const data={text};if(photos.length&&navigator.canShare&&navigator.canShare({files:photos}))data.files=photos;
+ if(navigator.share){try{await navigator.share(data);remember()}catch(e){}}else{toast("文章をコピーしました。各SNSに貼り付けてください");remember()}};
+$("ai").onclick=async()=>{const fs=fishes.filter(f=>f.name.trim());
+ const p=`あなたは漁港の直売所・食堂の広報担当です。次の内容で、${tab}に投稿する文章を作ってください。\n・事実（魚の名前、値段、産地、営業時間）は変えない。書いていないことは足さない\n・浜の活気が伝わる、読みやすい文章にする\n・${tab==="Instagram"?"最後にハッシュタグを10個ほど":tab==="LINE"?"200字以内":"ていねいな言葉づかい"}\n\n店名：${store.shop}\n営業時間：${store.hours}\n日付：${D()}\n魚：\n${fs.map(f=>`- ${f.name}${f.price?"（"+f.price+"）":""}${f.state.length?"／"+f.state.join("・"):""}${f.eat.length?"／おすすめ："+f.eat.join("・"):""}`).join("\n")}\nひとこと：${$("memo").value.trim()||"なし"}\n添えること：${[...extras].join("、")||"なし"}\n\n下書き：\n${build(tab)}`;
+ if(await copyText(p))toast("頼み方をコピーしました。AIに貼り付けてください")};
+$("print").onclick=()=>window.print();
+function renderHist(){$("hist").innerHTML=store.hist.length?store.hist.map((h,i)=>`<div><span>${h.d}　${h.k}　${esc(h.t.split("\n").find(x=>x.trim())||"").slice(0,24)}…</span><button class="btn sub sm" data-h="${i}">コピー</button></div>`).join(""):'<p class="hint">まだありません。コピーや投稿をすると、ここに残ります。</p>'}
+$("hist").onclick=async e=>{const b=e.target.closest("[data-h]");if(b&&await copyText(store.hist[b.dataset.h].t))toast("コピーしました")};
+renderFish();renderPhotos();render();renderHist();
+</script></body></html>

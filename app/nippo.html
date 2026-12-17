@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直売所・食堂の売上日報｜ブルーシフト・パートナーズ</title>
+<meta name="description" content="漁協の直売所・食堂・体験施設のための売上日報アプリ。閉店後に売上と客数を1分で入れるだけで、月の進み具合、曜日別・天気別の売れ方、客単価を自動でまとめます。無料・登録なし。">
+<link rel="canonical" href="https://blueshift-partners.com/app/nippo.html">
+<link rel="manifest" href="nippo.webmanifest">
+<link rel="icon" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/favicon-180.png">
+<meta name="apple-mobile-web-app-title" content="売上日報"><meta name="theme-color" content="#102A43">
+<meta property="og:title" content="直売所・食堂の売上日報｜ブルーシフト・パートナーズ"><meta property="og:type" content="website">
+<meta property="og:url" content="https://blueshift-partners.com/app/nippo.html"><meta property="og:image" content="https://blueshift-partners.com/img/logo.png">
+<style>:root{--navy:#102A43;--sea:#0E7C86;--coral:#E8556D;--rose:#FFF1F3;--mint:#2BB4A0;--mintbg:#E8F6F5;--amber:#F4A259;--cream:#FFF6E9;--grape:#7C5CD6;--ink:#1d2733;--muted:#5b6b7b;--bg:#FBF8F5;--line:#E7DED7;--sand:#F6F0EA}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+a{color:var(--sea)}
+header{background:linear-gradient(120deg,var(--navy),var(--sea) 60%,var(--coral));color:#fff;padding:20px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header .brand{font-size:12.5px;opacity:.92}header .brand a{color:#fff}
+header h1{margin:4px 0 4px;font-size:clamp(22px,5vw,30px)}header p{margin:0;font-size:14px;opacity:.95}
+main{padding:14px 14px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.panel h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.panel h3{margin:14px 0 6px;font-size:15px;color:var(--navy)}
+label.f{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--coral);color:#fff}
+.btn.sub{background:#fff;color:var(--sea);border:1.5px solid var(--sea)}.btn.navy{background:var(--navy)}
+.btn.sm{font-size:13.5px;padding:7px 12px;border-radius:9px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:10px}
+.tabs button{font:inherit;font-size:14.5px;border:0;background:transparent;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted)}
+.tabs button.on{color:var(--navy);font-weight:700;border-bottom-color:var(--coral)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.cta{margin-top:16px;border-radius:16px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--sea) 52%,var(--coral))}
+.cta b{font-size:17px}.cta a{color:#fff;font-weight:700}
+.x{font:inherit;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr 1fr}}
+@media print{header,.noprint,.cta,.note{display:none!important}body{background:#fff}.panel{border:0}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{border-radius:14px;padding:10px 12px}.kpi .l{font-size:12.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:24px;font-weight:700;line-height:1.3}.kpi .s{font-size:12px;color:var(--muted)}
+.k1{background:var(--rose)}.k1 .v{color:var(--coral)}.k2{background:var(--mintbg)}.k2 .v{color:var(--sea)}.k3{background:var(--cream)}.k3 .v{color:var(--navy)}.k4{background:var(--sand)}.k4 .v{color:var(--navy)}
+.bar{height:12px;background:var(--sand);border-radius:999px;overflow:hidden;margin:10px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--coral))}
+canvas{width:100%;display:block}
+.mnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}.mnav b{font-size:18px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}th{background:var(--sand);font-size:12.5px}
+td:first-child,th:first-child{text-align:left}td.memo{text-align:left;font-size:12.5px;color:var(--muted)}
+.wx{display:flex;gap:6px;flex-wrap:wrap}
+.find{font-size:14.5px;background:var(--mintbg);border-radius:12px;padding:10px 14px;margin-top:10px}.find b{color:var(--sea)}
+.find ul{margin:4px 0 0;padding-left:1.2em}
+.deptin{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.saved{color:var(--sea);font-weight:700;font-size:14px;margin-left:8px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:21px}.hide-sp{display:none}.row.charts{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="in">
+<div class="brand"><a href="https://blueshift-partners.com/">ブルーシフト・パートナーズ</a>｜<a href="https://blueshift-partners.com/app.html">海業の団体向けアプリ</a></div>
+<h1>直売所・食堂の売上日報</h1>
+<p>閉店後に、売上と客数を1分で。月の進み具合、曜日や天気ごとの売れ方を、自動でまとめます。</p>
+</div></header>
+<main>
+
+<section class="panel noprint">
+<h2>きょうの記録</h2>
+<div class="row"><div><label class="f" for="d">日付</label><input type="date" id="d"></div>
+<div><label class="f" for="cust">客数（レジを通った人数）</label><input type="number" id="cust" inputmode="numeric" min="0" placeholder="例：120"></div></div>
+<label class="f">売上（円・税込）</label><div class="deptin" id="deptIn"></div>
+<label class="f">天気</label><div class="chips wx" id="wx"></div>
+<label class="f">きょうのこと</label><div class="chips" id="ev"></div>
+<label class="f" for="memo">メモ（入荷した魚、売り切れ、出来事など）</label><input type="text" id="memo" placeholder="例：アジ大漁で特売。14時に売り切れ">
+<div class="btns"><button class="btn" id="save">記録する</button><span class="saved" id="savedMsg"></span></div>
+</section>
+
+<section class="panel">
+<div class="mnav noprint"><button class="btn sub sm" id="mPrev">‹</button><b id="mTitle"></b><button class="btn sub sm" id="mNext">›</button></div>
+<h2 class="print-only" id="pTitle" style="display:none"></h2>
+<div class="kpis">
+ <div class="kpi k1"><div class="l">今月の売上</div><div class="v" id="kSales">0</div><div class="s" id="kSalesS"></div></div>
+ <div class="kpi k2"><div class="l">客数</div><div class="v" id="kCust">0</div><div class="s" id="kCustS"></div></div>
+ <div class="kpi k3"><div class="l">客単価</div><div class="v" id="kAvg">0</div><div class="s">売上÷客数</div></div>
+ <div class="kpi k4"><div class="l">記録した日</div><div class="v" id="kDays">0</div><div class="s" id="kDaysS"></div></div>
+</div>
+<div id="goalBox"><div class="bar"><i id="goalBar" style="width:0"></i></div><div class="hint" id="goalTxt"></div></div>
+<h3>日ごとの売上</h3><canvas id="cDay" height="220"></canvas>
+<div class="row charts" style="margin-top:6px">
+ <div><h3>曜日ごとの平均</h3><canvas id="cWeek" height="200"></canvas></div>
+ <div><h3>天気ごとの平均</h3><canvas id="cWx" height="200"></canvas></div>
+</div>
+<div class="find" id="find"></div>
+<h3>この月の記録</h3>
+<div style="overflow-x:auto"><table id="tbl"></table></div>
+<div class="btns noprint"><button class="btn sub sm" id="print">この月を印刷</button></div>
+</section>
+
+<section class="panel noprint">
+<h2>設定とデータの預け替え</h2>
+<div class="row"><div><label class="f" for="shop">施設の名前</label><input type="text" id="shop" placeholder="例：〇〇漁協 直売所"></div>
+<div><label class="f" for="goal">月の目標売上（円）</label><input type="number" id="goal" inputmode="numeric" placeholder="例：3000000"></div></div>
+<label class="f" for="depts">売上を分ける部門（読点で区切る。3つまで）</label><input type="text" id="depts" placeholder="例：鮮魚、加工品、食堂">
+<p class="hint">部門を変えても、これまでの記録は消えません。</p>
+<div class="btns"><button class="btn sub sm" id="exp">記録をファイルに書き出す（CSV）</button><label class="btn sub sm" for="imp" style="display:inline-block">ファイルから読み込む</label><input type="file" id="imp" accept=".csv,text/csv" hidden></div>
+<p class="hint">記録はこのスマホ（パソコン）の中だけにあります。機種を変えるとき、ほかの人と共有するときは、書き出したファイルを使ってください。Excelでも開けます。</p>
+</section>
+
+<div class="note">・記録はこの端末の中だけに保存します。ブルーシフト・パートナーズを含め、どこにも送られません。<br>・ブラウザの「履歴とデータの消去」をすると記録も消えます。月に1回は書き出しておくと安心です。</div>
+<div class="cta"><b>数字を、次の一手につなげたいときは</b><br>この日報を見ながら、品ぞろえ・値付け・人の配置・営業日を一緒に考えます。月1回の振り返りから始められます（中小企業診断士による伴走支援）。<br><a href="https://blueshift-partners.com/contact.html">ご相談はこちら →</a></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const LS="bsp_nippo_v1";
+const S=Object.assign({shop:"",goal:"",depts:"売上",rec:{}},JSON.parse(localStorage.getItem(LS)||"{}"));
+function save(){localStorage.setItem(LS,JSON.stringify(S))}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+const WX=["晴れ","くもり","雨","荒天"],EV=["土日祝","連休","行事・イベント","休漁・入荷少","特売"],WD="日月火水木金土";
+const yen=n=>Math.round(n).toLocaleString("ja-JP");
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const depts=()=>S.depts.split(/[、,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+const total=r=>Object.values(r.s||{}).reduce((a,b)=>a+(+b||0),0);
+let wx="晴れ",ev=new Set(),cm=new Date();cm.setDate(1);
+["shop","goal","depts"].forEach(k=>{$(k).value=S[k];$(k).addEventListener("change",()=>{S[k]=$(k).value;save();drawIn();render()})});
+function drawIn(){const r=S.rec[$("d").value]||{};$("deptIn").innerHTML=depts().map(n=>`<div><div class="hint" style="margin:0">${n}</div><input type="number" inputmode="numeric" min="0" data-dp="${n}" value="${r.s&&r.s[n]!=null?r.s[n]:""}" placeholder="0"></div>`).join("")}
+function chips(){$("wx").innerHTML=WX.map(x=>`<button class="chip${x===wx?" on":""}" data-v="${x}">${x}</button>`).join("");$("ev").innerHTML=EV.map(x=>`<button class="chip${ev.has(x)?" on":""}" data-v="${x}">${x}</button>`).join("")}
+$("wx").onclick=e=>{const c=e.target.closest(".chip");if(c){wx=c.dataset.v;chips()}};
+$("ev").onclick=e=>{const c=e.target.closest(".chip");if(c){ev.has(c.dataset.v)?ev.delete(c.dataset.v):ev.add(c.dataset.v);chips()}};
+function load(ds){const r=S.rec[ds];$("cust").value=r?r.c:"";$("memo").value=r?r.m||"":"";wx=r?r.w:"晴れ";
+ ev=new Set(r?r.e||[]:[]);const d=new Date(ds);if(!r&&(d.getDay()===0||d.getDay()===6))ev.add("土日祝");chips();drawIn();$("savedMsg").textContent=r?"（この日は記録済み。直すと上書きします）":""}
+$("d").value=iso(new Date());$("d").onchange=()=>load($("d").value);
+$("save").onclick=()=>{const ds=$("d").value;if(!ds)return;const s={};document.querySelectorAll("[data-dp]").forEach(i=>{if(i.value!=="")s[i.dataset.dp]=+i.value});
+ if(!Object.keys(s).length)return toast("売上を入れてください");
+ S.rec[ds]={s,c:+$("cust").value||0,w:wx,e:[...ev],m:$("memo").value.trim()};save();
+ const d=new Date(ds);cm=new Date(d.getFullYear(),d.getMonth(),1);render();load(ds);toast("記録しました")};
+function monthRecs(){const p=`${cm.getFullYear()}-${String(cm.getMonth()+1).padStart(2,"0")}`;return Object.entries(S.rec).filter(([k])=>k.startsWith(p)).sort()}
+function prevMonthTotal(){const d=new Date(cm.getFullYear(),cm.getMonth()-1,1);const p=iso(d).slice(0,7);return Object.entries(S.rec).filter(([k])=>k.startsWith(p)).reduce((a,[,r])=>a+total(r),0)}
+// 棒グラフ（手で描く。外部のライブラリは使わない）
+function bars(cv,labels,vals,colors,opt={}){
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=+cv.getAttribute("height");cv.width=W*dpr;cv.height=H*dpr;
+ const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);g.font='11px "BIZ UDPGothic",sans-serif';
+ const top=18,bot=24,left=54,right=6,max=Math.max(1,...vals.map(v=>v||0));const step=Math.pow(10,Math.floor(Math.log10(max)));const nice=Math.ceil(max/step)*step;
+ g.strokeStyle="#E7DED7";g.fillStyle="#5b6b7b";g.textAlign="right";
+ for(let i=0;i<=4;i++){const y=top+(H-top-bot)*(1-i/4);g.beginPath();g.moveTo(left,y);g.lineTo(W-right,y);g.stroke();const v=nice*i/4;g.fillText(v>=10000?(v/10000).toFixed(v%10000?1:0)+"万":v,left-4,y+4)}
+ const n=labels.length,bw=(W-left-right)/n;
+ vals.forEach((v,i)=>{if(v==null)return;const h=(H-top-bot)*(v/nice);const x=left+bw*i+bw*0.15;g.fillStyle=typeof colors==="function"?colors(i):colors;g.fillRect(x,H-bot-h,bw*0.7,h);
+  if(opt.label&&v){g.fillStyle="#1d2733";g.textAlign="center";g.fillText(v>=10000?(v/10000).toFixed(1)+"万":yen(v),x+bw*0.35,H-bot-h-4)}});
+ g.fillStyle="#5b6b7b";g.textAlign="center";labels.forEach((l,i)=>{if(opt.every&&i%opt.every&&i!==n-1)return;g.fillText(l,left+bw*i+bw/2,H-8)});
+}
+function render(){
+ const y=cm.getFullYear(),m=cm.getMonth(),days=new Date(y,m+1,0).getDate(),R=monthRecs();
+ $("mTitle").textContent=`${y}年${m+1}月`;$("pTitle").textContent=`${S.shop||""}　${y}年${m+1}月の売上日報`;
+ const sales=R.reduce((a,[,r])=>a+total(r),0),cust=R.reduce((a,[,r])=>a+(r.c||0),0),pm=prevMonthTotal();
+ $("kSales").textContent=yen(sales)+"円";$("kSalesS").textContent=pm?`前月 ${yen(pm)}円`:"前月の記録なし";
+ $("kCust").textContent=yen(cust)+"人";$("kCustS").textContent=R.length?`1日平均 ${yen(cust/R.length)}人`:"";
+ $("kAvg").textContent=cust?yen(sales/cust)+"円":"—";$("kDays").textContent=R.length+"日";$("kDaysS").textContent=`${days}日のうち`;
+ const goal=+S.goal||0;$("goalBox").style.display=goal?"":"none";
+ if(goal){const pct=Math.min(100,sales/goal*100);$("goalBar").style.width=pct+"%";
+  const today=new Date(),isCur=today.getFullYear()===y&&today.getMonth()===m;
+  const lastDay=R.length?+R[R.length-1][0].slice(8):0;  // 記録した最後の日までを「経過した日」とみなす
+  $("goalTxt").textContent=`目標 ${yen(goal)}円の ${pct.toFixed(0)}%。`+(R.length>=5&&isCur&&lastDay<days?`記録した${lastDay}日までのペースが続くと、月末はおよそ ${yen(sales/lastDay*days)}円の見込みです。`:"")}
+ const byDay=Array.from({length:days},(_,i)=>{const r=S.rec[iso(new Date(y,m,i+1))];return r?total(r):null});
+ bars($("cDay"),byDay.map((_,i)=>i+1),byDay,i=>{const w=new Date(y,m,i+1).getDay();return w===0||w===6?"#E8556D":"#0E7C86"},{every:days>20?5:1});
+ const avg=(f)=>{const g={};R.forEach(([k,r])=>{const key=f(k,r);(g[key]=g[key]||[]).push(total(r))});return g};
+ const wk=avg(k=>new Date(k).getDay());bars($("cWeek"),[...WD],[...WD].map((_,i)=>wk[i]?wk[i].reduce((a,b)=>a+b,0)/wk[i].length:null),i=>i===0||i===6?"#E8556D":"#102A43",{label:true});
+ const wg=avg((k,r)=>r.w);bars($("cWx"),WX,WX.map(w=>wg[w]?wg[w].reduce((a,b)=>a+b,0)/wg[w].length:null),["#F4A259"].concat()[0],{label:true});
+ // 気づき（記録から言えることだけ）
+ const F=[];if(R.length>=7){
+  const we=R.filter(([k])=>[0,6].includes(new Date(k).getDay())).map(([,r])=>total(r)),wd=R.filter(([k])=>![0,6].includes(new Date(k).getDay())).map(([,r])=>total(r));
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  if(we.length&&wd.length)F.push(`土日の売上は平日の <b>${(mean(we)/mean(wd)).toFixed(1)}倍</b> です。`);
+  const rain=R.filter(([,r])=>r.w==="雨"||r.w==="荒天").map(([,r])=>total(r)),fine=R.filter(([,r])=>r.w==="晴れ").map(([,r])=>total(r));
+  if(rain.length&&fine.length)F.push(`雨・荒天の日は、晴れの日の <b>${Math.round(mean(rain)/mean(fine)*100)}%</b> の売上でした。`);
+  const best=R.reduce((a,b)=>total(b[1])>total(a[1])?b:a);F.push(`いちばん売れた日は <b>${+best[0].slice(5,7)}月${+best[0].slice(8)}日（${WD[new Date(best[0]).getDay()]}）</b>、${yen(total(best[1]))}円${best[1].m?"（"+best[1].m+"）":""}。`);
+  if(depts().length>1){const ds=depts().map(n=>[n,R.reduce((a,[,r])=>a+(+(r.s||{})[n]||0),0)]);F.push("部門の割合："+ds.map(([n,v])=>`${n} ${sales?Math.round(v/sales*100):0}%`).join("、")+"。")}
+ }
+ $("find").innerHTML=F.length?`<b>この月の記録から</b><ul>${F.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<b>この月の記録から</b><br>7日分たまると、曜日や天気による違いをここにまとめます。`;
+ const dl=depts();$("tbl").innerHTML=`<tr><th>日付</th>${dl.length>1?dl.map(n=>`<th class="hide-sp">${n}</th>`).join(""):""}<th>売上</th><th>客数</th><th>客単価</th><th class="hide-sp">天気</th><th>メモ</th></tr>`+
+  R.map(([k,r])=>{const t=total(r);return `<tr data-k="${k}" style="cursor:pointer"><td>${+k.slice(8)}日（${WD[new Date(k).getDay()]}）</td>${dl.length>1?dl.map(n=>`<td class="hide-sp">${yen(+(r.s||{})[n]||0)}</td>`).join(""):""}<td>${yen(t)}</td><td>${r.c||""}</td><td>${r.c?yen(t/r.c):""}</td><td class="hide-sp">${r.w}</td><td class="memo">${(r.e||[]).filter(x=>x!=="土日祝").join("・")}${r.m?" "+r.m.replace(/</g,"&lt;"):""}</td></tr>`}).join("")+
+  (R.length?"":`<tr><td colspan="9" class="memo">まだ記録がありません。</td></tr>`);
+}
+$("tbl").onclick=e=>{const tr=e.target.closest("tr[data-k]");if(tr){$("d").value=tr.dataset.k;load(tr.dataset.k);window.scrollTo({top:0,behavior:"smooth"})}};
+$("mPrev").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);render()};
+$("mNext").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);render()};
+$("print").onclick=()=>{$("pTitle").style.display="";window.print();$("pTitle").style.display="none"};
+window.addEventListener("resize",render);
+// CSV
+$("exp").onclick=()=>{const all=[...new Set(Object.values(S.rec).flatMap(r=>Object.keys(r.s||{})))];
+ const rows=[["日付","曜日",...all.map(n=>"売上_"+n),"売上合計","客数","天気","きょうのこと","メモ"]];
+ Object.entries(S.rec).sort().forEach(([k,r])=>rows.push([k,WD[new Date(k).getDay()],...all.map(n=>(r.s||{})[n]??""),total(r),r.c||"",r.w,(r.e||[]).join("・"),r.m||""]));
+ const csv="﻿"+rows.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`売上日報_${iso(new Date())}.csv`;a.click()};
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f.replace(/\r$/,""));rows.push(row);row=[];f=""}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+$("imp").onchange=async e=>{const file=e.target.files[0];if(!file)return;const rows=parseCSV((await file.text()).replace(/^﻿/,""));const h=rows.shift();let n=0;
+ rows.forEach(r=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(r[0]||""))return;const s={};h.forEach((c,i)=>{if(c.startsWith("売上_")&&r[i]!=="")s[c.slice(3)]=+r[i]});
+  const gi=c=>r[h.indexOf(c)]||"";S.rec[r[0]]={s,c:+gi("客数")||0,w:gi("天気")||"晴れ",e:gi("きょうのこと")?gi("きょうのこと").split("・"):[],m:gi("メモ")};n++});
+ save();render();load($("d").value);toast(`${n}日分を読み込みました`);e.target.value=""};
+load($("d").value);render();
+</script></body></html>
