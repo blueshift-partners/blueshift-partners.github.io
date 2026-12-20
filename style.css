@@ -201,7 +201,7 @@ article.read b{color:#0a1f3a}
 article.read hr.sep{border:0;border-top:3px solid var(--rule,#B3241B);margin:44px 0}
 article.read div.sep{display:flex;align-items:center;gap:16px;margin:46px 0;color:var(--rule,#B3241B)}
 article.read div.sep::before,article.read div.sep::after{content:"";flex:1;border-top:3px solid var(--rule,#B3241B)}
-article.read div.sep span{font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+article.read div.sep span{font-weight:700;font-size:clamp(20px,4.2vw,32px);line-height:1.35;letter-spacing:.04em;text-align:center;max-width:80%;color:#111}/* 区切り線の文言：45pxの7割（32px）、黒字。線は赤のまま。スマホでは画面幅に合わせて縮め、折り返す（2026-12-20 代表指示） */
 article.read .tw{overflow-x:auto;margin:0 0 1.8em}
 table.art{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;line-height:1.7}
 table.art th,table.art td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
