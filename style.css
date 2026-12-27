@@ -197,7 +197,8 @@ display:inline-block}
 article.read h4{color:var(--navy);font-size:19px;margin:30px 0 8px;line-height:1.6}
 article.read ul{margin:0 0 1.5em;padding-left:1.4em}
 article.read li{margin-bottom:.5em}
-article.read b{color:#0a1f3a}
+article.read b{color:#B3241B}/* 強調は朱書き（区切り線と同じ朱色）。2026-12-27 代表指示 */
+article.read p.item{margin-top:2em}article.read p.item b{color:var(--navy)}
 article.read hr.sep{border:0;border-top:3px solid var(--rule,#B3241B);margin:44px 0}
 article.read div.sep{display:flex;align-items:center;gap:16px;margin:46px 0;color:var(--rule,#B3241B)}
 article.read div.sep::before,article.read div.sep::after{content:"";flex:1;border-top:3px solid var(--rule,#B3241B)}
