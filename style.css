@@ -187,10 +187,10 @@ animation:heroIn .9s cubic-bezier(.22,.8,.3,1) .45s forwards}
 font-size:13.5px;letter-spacing:.08em;padding:5px 12px;border-radius:3px;margin-bottom:12px}
 .art-hero h1{margin:0;color:#fff;font-size:clamp(25px,3.4vw,39px);font-weight:800;line-height:1.35;
 text-shadow:0 2px 14px rgba(0,0,0,.4)}
-article.read{max-width:760px;margin:0 auto}
+article.read{max-width:760px;margin:0 auto;font-size:19px}/* 本文の文字：サイト共通の17pxより2大きく（2026-12-27 代表指示） */
 article.read .meta{color:var(--muted);font-size:14.5px;border-bottom:1px solid var(--line);
 padding-bottom:14px;margin-bottom:26px}
-article.read .lead{font-size:19px}
+article.read .lead{font-size:21px}
 article.read p{margin:0 0 1.5em;line-height:2.0}
 article.read h3{font-size:26px;margin:46px 0 16px;padding-top:14px;border-top:3px solid var(--navy);
 display:inline-block}
